@@ -1,7 +1,7 @@
 name = "webpet"
 compatibility_date = "2026-07-31"
-
-pages_build_output_dir = "/dist"
+pages_build_output_dir = "./dist"
 
 [env.production]
-name = "webpet-prod"
+# Production environment uses the project name `webpet` (matches deploy.yml).
+# Build command (configured in Cloudflare Pages / GitHub Actions): npm run build

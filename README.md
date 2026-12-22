@@ -30,3 +30,18 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Deployment (Cloudflare Pages)
+
+Pushes to `main` deploy automatically to Cloudflare Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) using `wrangler.toml` (`pages_build_output_dir = "./dist"`).
+
+- **CDN caching & security headers:** [`public/_headers`](public/_headers) caches hashed `/assets/*` bundles immutably (`max-age=31536000, immutable`), revalidates HTML entrypoints (`max-age=0, must-revalidate`), and sets baseline security headers.
+- **Redirects & SPA fallback:** [`public/_redirects`](public/_redirects) rewrites `/standalone` and `/p/*` to `/standalone.html` (`200`) and falls back unknown paths to `/index.html` (`200`).
+- **Build command:** `npm run build` (outputs to `dist/`).
+
+### Required one-time setup (Cloudflare & GitHub)
+
+1. Ensure GitHub Actions secrets are set in the repository: `CLOUDFLARE_API_TOKEN` (Pages Edit permission) and `CLOUDFLARE_ACCOUNT_ID`.
+2. In Cloudflare Pages (`webpet` project) → **Custom domains**, attach `webpet.dev` (and optionally `pets.webpet.dev`) with HTTPS/TLS enabled (Universal SSL).
+3. If using `www.webpet.dev`, configure a `301` redirect to `https://webpet.dev` via Cloudflare Redirect Rules (host-based redirects are not supported in `_redirects`).
+

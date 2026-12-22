@@ -1,2 +1,5 @@
-# Cloudflare Pages — Redirect standalone pet routes to the full demo page
+# Cloudflare Pages — Route rewrites & SPA fallback
+# Real static files always take precedence over 200 rewrites.
+/standalone  /standalone.html  200
 /p/*  /standalone.html  200
+/*  /index.html  200
