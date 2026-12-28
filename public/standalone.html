@@ -20,6 +20,12 @@
                 overflow-x: hidden;
                 user-select: none;
             }
+
+            /* Tailwind v4 preflight dropped the v3 pointer cursor on buttons */
+            button:not(:disabled),
+            [role="button"]:not(:disabled) {
+                cursor: pointer;
+            }
         }
 
         /* Mascot HUD Control Dock */
